@@ -5,6 +5,17 @@ instructions and the active list stack live in the [README](README.md).
 
 ---
 
+## 22 November 2026
+
+### 📺 HBO Max on Sky Glass: `emea-free` blocks disabled
+
+HBO Max on Sky Glass loaded no videos. The AdGuard Home query log showed the player fetching
+content from `cf.eu.prd.media.max.com`, then hitting `cf.emea-free` and `gcp.emea-free`
+(both blocked by `hbo.txt`), then falling back to the `oceania-free` hosts. The three
+`cf/akm/gcp.emea-free.prd.media.max.com` rules added on 28 September are now commented out.
+
+---
+
 ## 14 November 2026
 
 ### 🐦 Tweet videos without X: `user-tweet-video.js` uBO scriptlet

@@ -99,6 +99,11 @@
 ||gcp.amer-free.prd.media.max.com^$important
 ||fly.amer-free.prd.media.max.com^
 ||akm.amer-free.prd.media.max.com^
-||cf.emea-free.prd.media.max.com^
-||akm.emea-free.prd.media.max.com^
-||gcp.emea-free.prd.media.max.com^
+!
+! DISABLED 2026-11-22: the emea-free blocks broke playback on Sky Glass. Query
+! log at 21:54: the player fetched content from cf.eu, then hit cf.emea-free
+! (blocked), retried via gcp.eu + gcp.emea-free (blocked), then fell back to
+! cf/gcp.oceania-free. No video loaded. The player treats these as required.
+! ||cf.emea-free.prd.media.max.com^
+! ||akm.emea-free.prd.media.max.com^
+! ||gcp.emea-free.prd.media.max.com^
