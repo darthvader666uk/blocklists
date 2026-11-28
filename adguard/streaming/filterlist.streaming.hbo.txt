@@ -6,7 +6,7 @@
 ! NOTE: HBO Max rebranded from MAX back to HBO Max in July 2025
 ! Both hbomax.com and max.com domains are active and require blocking
 ! 
-! Updated: 2026-09-28 (EMEA ad hosts added, dead hbomax.com and wrong regex notes removed)
+! Updated: 2026-11-22 (EMEA free-tier blocks disabled, broke Sky Glass playback)
 ! 
 ! ⚠️ COMPATIBILITY NOTE: This list uses domain rules (||domain.com^) plus one wildcard (gmss.*)
 ! Path-scoped rules (||domain.com/path/*$media) don't work at DNS level and have been removed.

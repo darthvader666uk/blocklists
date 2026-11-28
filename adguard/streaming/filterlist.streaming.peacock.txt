@@ -1,6 +1,6 @@
 [Adblock Plus]
 ! Title: Peacock Ad Blocking Rules
-! Last Updated: 2026-09-28
+! Last Updated: 2026-11-28
 ! Description: Peacock/NBC ad blocking - see critical notes below
 !
 ! ⚠️ CRITICAL MAY 2026 UPDATE ⚠️
@@ -22,7 +22,6 @@
 @@||mytv.clients.peacocktv.com^
 @@||bff-ext.clients.peacocktv.com^
 @@||imageservice.disco.peacocktv.com^
-@@||play.ovp.peacocktv.com^
 @@||atom.peacocktv.com^
 @@||cybertron.id.peacocktv.com^
 @@||meg.disco.peacocktv.com^

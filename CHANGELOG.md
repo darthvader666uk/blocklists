@@ -5,6 +5,31 @@ instructions and the active list stack live in the [README](README.md).
 
 ---
 
+## 28 November 2026
+
+### 🧹 Filter set tidy-up: 13 rules removed, master footer rewritten
+
+A full pass over `filterlist.txt` and the 13 streaming lists. All 227 exact block hosts and
+266 exact allow hosts still resolve (checked against 1.1.1.1), so nothing was dead.
+
+- Removed `||apple-relay.akamaized.net^` from the master list. It sat under the same host's
+  allow, and iCloud Private Relay must never be blocked.
+- Removed 11 master-list allows already covered by a parent allow (`||x^` matches every
+  subdomain): `api.posteo.de`, `play.itunes.apple.com`, `www.googletagmanager.com`,
+  `clk`/`clkuk.tradedoubler.com`, `gsp-ssl.ls-apple.com.akadns.net`, and the `*.` forms of
+  `gs-loc.apple.com`, `ls-apple.com.akadns.net`, `itunes.apple.com`, `applepay.apple.com`,
+  `mystnodes.com`.
+- Removed `@@||play.ovp.peacocktv.com^` from the Peacock list, covered by `ovp.peacocktv.com`.
+- Rewrote the master list's limitations footer. It claimed 85%+ on Roku and Sky Glass and
+  "verified working" for HBO Max. It now carries the same per-service figures as the README.
+
+Master list: 389 rules to 377 (146 blocks, 231 allows). Peacock: 23 to 22.
+Left alone on purpose: child rules in one streaming list covered by a parent in another
+(for example `s0.2mdn.net` in Peacock, `2mdn.net` in Sky Glass). Each list is subscribed
+on its own, so they are not duplicates.
+
+---
+
 ## 22 November 2026
 
 ### 📺 HBO Max on Sky Glass: `emea-free` blocks disabled

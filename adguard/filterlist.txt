@@ -1,6 +1,6 @@
 [Adblock Plus]
 ! Title: My Own Filter List - Master (Non-Streaming)
-! Last Updated: 2026-11-13
+! Last Updated: 2026-11-28
 ! 
 ! 2026-09-28: the Meta/Instagram/WhatsApp $third-party rules were removed.
 ! AdGuard Home ignores any rule with an unsupported modifier, so they never ran.
@@ -74,7 +74,6 @@
 
 ! ========== POSTEO.DE ==========
 @@||posteo.de^
-@@||api.posteo.de^
 @@||posteo-status.de^
 
 ! ========== FALSE POSITIVES — SHARED HOSTING (IP or CNAME) ==========
@@ -203,7 +202,6 @@
 @@||messenger.apple.com^
 @@||configuration.apple.com^
 @@||*.mzstatic.com^
-@@||play.itunes.apple.com^
 @@||valid.apple.com^
 @@||identity.apple.com^
 @@||profile.apple.com^
@@ -211,9 +209,6 @@
 ! --- Find My / Location Services ---
 @@||fmf.fe2.apple-dns.net^
 @@||gs-loc.apple.com^
-@@||*.gs-loc.apple.com^
-@@||gsp-ssl.ls-apple.com.akadns.net^
-@@||*.ls-apple.com.akadns.net^
 @@||*.apple-mapkit.com^
 
 ! --- Device Setup / Activation ---
@@ -256,7 +251,6 @@
 @@||ocsp2.apple.com^
 
 ! --- App Store / Apps ---
-@@||*.itunes.apple.com^
 @@||*.apps.apple.com^
 @@||itunes.apple.com^
 @@||ppq.apple.com^
@@ -275,7 +269,6 @@
 @@||applepay.apple.com^
 @@||pay.apple.com^
 @@||wallet.apple.com^
-@@||*.applepay.apple.com^
 @@||pos-device.apple.com^
 
 ! --- Content Caching ---
@@ -346,7 +339,6 @@
 ! still loads). Regional targeting: none.
 @@|analytics.google.com^
 @@||googletagmanager.com^
-@@||www.googletagmanager.com^
 
 ! ========== EA / ORIGIN ==========
 @@||*.ea.com^
@@ -369,8 +361,6 @@
 @@||prf.hn^
 @@||evyy.net^
 @@||tradedoubler.com^
-@@||clk.tradedoubler.com^
-@@||clkuk.tradedoubler.com^
 @@||linksynergy.com^
 @@||cj.com^
 @@||commission-junction.com^
@@ -426,7 +416,6 @@
 
 ! ========== CRYPTO / NODES ==========
 @@||*.honeygain.com^
-@@||*.mystnodes.com^
 @@||mystnodes.com^
 @@||mysterium.network^
 @@||polygon.drpc.org^
@@ -578,7 +567,6 @@
 ||experiments.apple.com^
 ||smoot.apple.com^
 ||client-event-reporter.apple.com^
-||apple-relay.akamaized.net^
 ||drupalmetrics.ppg.apple.com^
 ||partiality.itunes-apple.com.akadns.net^
 ||searchads.lb-apple.com.akadns.net^
@@ -747,52 +735,29 @@
 ! ⚠️ What THIS FILTER LIST CANNOT BLOCK
 ! ==========================================
 
-! ❌ STREAMING SERVICES USING SSAI (Server-Side Ad Insertion)
-! SSAI = Ads embedded at the stream level (same CDN as content)
-! DNS-level filtering CANNOT distinguish ads from video content
-! 
-! Affected Services:
-! - Netflix (self-hosted SSAI) — ADS CANNOT BE BLOCKED
-! - Hulu (Disney's own ad server, see filterlist.streaming.hulu.txt) — PARTIAL
-! - Amazon Prime Video (uses SSAI) — ADS CANNOT BE BLOCKED
-! - Paramount+ (uses Google DynamicAdInsertion on most platforms) — ADS MOSTLY CANNOT BE BLOCKED
-! 
-! Why it doesn't work:
-! Ads and content come from SAME domain/CDN. Blocking the domain blocks everything.
-! Solution: Pay for ad-free tier or use browser-level ad blocking (uBlock Origin, etc.)
-
-! ✅ SUCCESSFULLY BLOCKABLE (DNS-Level)
-! These services use separate ad-tech domains:
-! - HBO Max/Max ⭐ (incl. EMEA ad hosts, GitHub-verified working)
-! - Disney+ (disneyadvertising.com)
-! - Apple TV (no ad tier, nothing to block)
-! - Peacock (SSAI but CDN patterns can help reduce ads)
-! - Roku (exact hosts + regex for renamed variants)
-! - Sky Glass (smart TV ad networks, AdSmart may give blank breaks)
-
-! ⚠️ TIER 2 BLOCKABLE (Fragile/Partial)
-! These work but may break frequently as services update:
-! - Peacock (Peacock frequently changes CDN patterns — rules may break weekly)
-! - Paramount+ on Browser (SSAI on most devices except Roku)
-
-! TECHNICAL NOTES
-! Format Compatibility:
-! ✓ AdBlock Plus format (||domain.com^) — natively supported
-! ✓ AdGuard Home — converts to regex internally
-! ✓ AdGuard browser extension — direct support
-! ✓ uBlock Origin — direct support
-! ✓ Adblock Plus (browser) — direct support
+! DNS can only block an ad that comes from its own hostname. Server-side ad
+! insertion (SSAI/DAI) stitches ads into the video stream on the same CDN, so
+! blocking the ad also blocks the show. Per-service status (Nov 2026), as also
+! kept in the root README:
 !
-! This list is OPTIMIZED FOR AdGuard Home (DNS-level blocking)
-! It will also work in browser extensions (uBlock Origin, AdGuard, etc.)
+! - Roku: 40%+ (exact hosts + regex for renamed variants)
+! - Hulu: around 50% (Disney's ad hosts, see the Disney list)
+! - Sky Glass: around 40% (AdSmart breaks may show blank)
+! - Disney+: 30-40%
+! - HBO Max: 20-30% (EMEA free-tier blocks disabled 2026-11-22, they broke Sky Glass playback)
+! - Peacock: 5-40% (app v7.4.21+ broke most of it, CDN patterns change often)
+! - Netflix: tracking only, ads are SSAI
+! - Paramount+ and Amazon Prime Video: 0%, SSAI/DAI, unfixable at DNS
+! - Apple TV+: no ad tier, nothing to block
+!
+! For SSAI services the only fixes are the ad-free tier or a browser with uBlock Origin.
 
-! ESTIMATED EFFECTIVENESS
-! - Website ads (general): 95%+ blocked
-! - Streaming service ads: 30-60% (depends on SSAI usage)
-! - Tracking/analytics: 98%+ blocked
-! - Smart TV ads (Roku/Sky Glass): 85%+ blocked
+! FORMAT
+! Adblock Plus syntax (||domain^), written for AdGuard Home. AdGuard Home supports
+! regex and the modifiers $important, $client, $dnstype, $dnsrewrite, $badfilter.
+! It silently ignores rules with browser modifiers ($third-party, $domain, $script),
+! so do not add them here. The same rules also load in uBlock Origin and AdGuard.
 
-! ⚡ LAST UPDATE: 2026-09-28
-! Source: Combined from GitHub issues #215201 (Max), ajstrick81/HBO-Ads,
-!         ozankiratli streaming list, user testing on Sky Glass, and verified community techniques
+! Sources: GitHub issues #215201 (Max), ajstrick81/HBO-Ads, the ozankiratli
+! streaming list, AdGuard Home querylogs from Sky Glass, and community reports.
 ! ==========================================
