@@ -1,6 +1,6 @@
 [Adblock Plus]
 ! Title: My Own Filter List - Master (Non-Streaming)
-! Last Updated: 2026-11-28
+! Last Updated: 2026-12-04
 ! 
 ! 2026-09-28: the Meta/Instagram/WhatsApp $third-party rules were removed.
 ! AdGuard Home ignores any rule with an unsupported modifier, so they never ran.
@@ -64,6 +64,10 @@
 @@||nord*.com^
 @@||nord*.net^
 @@||napps-1.com^
+! 2026-12-04: ||nord*.com^ above also un-blocked HaGeZi Pro's block on
+! applytics.nordvpn.com (app analytics, 19 lookups a day from the PC).
+! $important wins over the allow. Risk: LOW, analytics only, VPN unaffected.
+||applytics.nordvpn.com^$important
 ! NordVPN Meshnet/notification broker (VerneMQ MQTT) on an AWS ELB. The
 ! hostname is nfct-prod-nordvpn-vernemq-<hash>.elb.<region>.amazonaws.com and
 ! the hash rotates on redeploy, so match the family rather than one host.
@@ -659,6 +663,17 @@
 ! ========== ADGOAL / SMARTREDIRECT ==========
 ||adgoal.net^
 ||smartredirect.de^
+! 2026-12-04: Confido Network (UK iGaming/competition affiliate network,
+! corporate site confidonetwork.com, left alone). confidonetwork.net is its
+! tracking domain: only trk. and send. exist, the apex does not resolve.
+! An ad on comp pages (marieclaire.co.uk comps, edinburghairport.com
+! marketing) sent the whole tab via trk.confidonetwork.net/trk.php to
+! go.botb.com, with no click. Not in HaGeZi Pro/Pro++/TIF, OISD Big,
+! AdGuard DNS filter, EasyList/EasyPrivacy or uBO filters (checked 2026-12-04).
+! Blocks the redirect hop wherever the ad runs, botb.com stays reachable.
+! The tab still navigates away, it lands on an error page instead of BOTB.
+! Risk: LOW, tracking/redirect only. Regional: UK.
+||confidonetwork.net^
 
 ! ========== STREAMING ADS ==========
 ! StreamNoAds was dropped from AdGuard Home on 2026-10-13 (AI-generated entries,
@@ -700,7 +715,7 @@
 
 ! ==========================================
 ! END OF MASTER FILTER LIST
-! Total Rules: 382 on 2026-10-13 (re-count with: grep -vcE '^\s*(!|\[|$)' <file>)
+! Total Rules: 379 on 2026-12-04 (re-count with: grep -vcE '^\s*(!|\[|$)' <file>)
 ! ==========================================
 
 ! ==========================================

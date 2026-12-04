@@ -56,7 +56,7 @@ Netflix ads are the same. If you're getting ads on Netflix, check which plan you
 
 ## The master list
 
-[`adguard/filterlist.txt`](adguard/filterlist.txt) has 377 rules: 146 blocks and 231 allows.
+[`adguard/filterlist.txt`](adguard/filterlist.txt) has 379 rules: 148 blocks and 231 allows.
 
 Yes, it's mostly allows, and that's on purpose. The big third-party lists do the heavy lifting but, they also break things (iCloud, CarPlay, shopping sites on shared Cloudflare/Vercel IPs). This list un-breaks those and adds the trackers they miss: smart TV telemetry, Windows telemetry, analytics on AI chatbots, and so on.
 

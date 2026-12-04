@@ -5,6 +5,32 @@ instructions and the active list stack live in the [README](README.md).
 
 ---
 
+## 4 December 2026
+
+### 🚫 Blocked Confido Network redirect tracker
+
+Twice on 4 Dec an ad on a comp page sent the whole Firefox tab to BOTB a few seconds after
+load, with no click: `trk.confidonetwork.net/trk.php` to `go.botb.com` to `www.botb.com`.
+Seen on `marketing.edinburghairport.com` and `comps.marieclaire.co.uk`. The AGH querylog
+shows the PC resolved `trk.confidonetwork.net` through AdGuard Home unblocked.
+
+- Added `||confidonetwork.net^` to the master list (Adgoal / SmartRedirect section). Only
+  `trk.` and `send.` exist on that domain, so the whole domain goes. The corporate site is
+  `confidonetwork.com` and `botb.com` both stay reachable.
+- Not in HaGeZi Pro, Pro++ or TIF, OISD Big, the AdGuard DNS filter, EasyList, EasyPrivacy
+  or uBO filters, so no list in the stack was catching it.
+
+### 🔒 NordVPN analytics re-blocked
+
+The 4 Dec review of the querylog found our own `@@||nord*.com^` allow was overriding HaGeZi
+Pro's block on `applytics.nordvpn.com` (NordVPN app analytics, 19 lookups a day from the PC).
+Added `||applytics.nordvpn.com^$important`, which wins over the allow. The VPN itself is not
+affected.
+
+Master list: 377 rules to 379 (148 blocks, 231 allows).
+
+---
+
 ## 28 November 2026
 
 ### 🧹 Filter set tidy-up: 13 rules removed, master footer rewritten
