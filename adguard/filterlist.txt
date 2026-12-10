@@ -1,6 +1,6 @@
 [Adblock Plus]
 ! Title: My Own Filter List - Master (Non-Streaming)
-! Last Updated: 2026-12-04
+! Last Updated: 2026-12-10
 ! 
 ! 2026-09-28: the Meta/Instagram/WhatsApp $third-party rules were removed.
 ! AdGuard Home ignores any rule with an unsupported modifier, so they never ran.
@@ -478,6 +478,16 @@
 @@||a.fresha.com^
 @@||r.bttn.io^
 @@||badupnp.benjojo.co.uk^
+
+! ========== NGROK TUNNELS ==========
+! 2026-12-10: dev tunnels from the PC (192.168.5.243) returned 0.0.0.0.
+! Blocked by: ||ngrok-free.app^ in a third-party AGH list, also in AdGuard DNS.
+! Whole platform on purpose: free ngrok URLs are random per run, so a single
+! host rule goes stale. Exception to the "site, not platform" rule above.
+! Risk: MEDIUM. ngrok-free.app hosts anyone's tunnel, phishing included, and
+! this unblocks all of it for every device. Narrow to a static ngrok domain
+! (one per free account) if that becomes the workflow.
+@@||ngrok-free.app^
 
 ! ==========================================
 ! SECTION 3: PRIVACY & TRACKING BLOCKS
