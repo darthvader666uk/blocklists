@@ -354,6 +354,12 @@
 @@||*.shopifycloud.com^
 @@||shopify.com^
 @@||shopifysvc.com^
+! 2026-12-10: Klaviyo signup/comp forms POST to a.klaviyo.com, which answered
+! 0.0.0.0, so every Klaviyo form entry failed. The same host also takes Klaviyo's
+! on-site tracking (DNS cannot split paths), so this allow is DeathStar only:
+! Firefox there has uBlock, which still blocks the tracking calls. Every other
+! client stays blocked. Risk: low (one client). Regional targeting: none.
+@@||a.klaviyo.com^$client='DeathStar'
 
 ! ========== CASHBACK / AFFILIATE ==========
 @@||topcashback.co.uk^
@@ -436,6 +442,10 @@
 @@||currys.biz^
 @@||*.optimizely.com^
 @@||*.quantummetric.com^
+! 2026-12-10: Pendo agent script CDN, allowed for the PC (192.168.5.243, DeathStar)
+! only. Pendo's data hosts (app./data.pendo.io) stay blocked. Risk: low (one
+! client, script delivery only). Regional targeting: none.
+@@||cdn.pendo.io^$client=192.168.5.243
 @@||*.ticketmaster.com^
 @@||*.ticketmaster.co.uk^
 @@||*.posthog.com^
@@ -725,7 +735,7 @@
 
 ! ==========================================
 ! END OF MASTER FILTER LIST
-! Total Rules: 379 on 2026-12-04 (re-count with: grep -vcE '^\s*(!|\[|$)' <file>)
+! Total Rules: 382 on 2026-12-10 (re-count with: grep -vcE '^\s*(!|\[|$)' <file>)
 ! ==========================================
 
 ! ==========================================
